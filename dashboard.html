@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — EcoBalance</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230c3b29'/%3E%3Cpath d='M9 21c0-7 5-11 14-12-1 9-5 14-12 14' fill='%23c8f06a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app">
+<aside class="side" id="side">
+<a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 24 24"><path d="M5 18c0-8 5-12 15-13-1 10-5 15-13 15M5 18l6-6" fill="none" stroke="#c8f06a" stroke-width="2" stroke-linecap="round"/></svg></span>EcoBalance</a>
+<button data-p="overview">Overview</button><button data-p="water">Water Analytics</button><button data-p="energy">Energy Analytics</button><button data-p="expenses">Expenses</button><button data-p="insights">Smart Insights</button><button data-p="reports">Reports</button><button data-p="settings">Settings</button>
+<span class="sp"></span><button onclick="location.href='index.html'">← Back to website</button><small>Frontend prototype · data in this browser only</small>
+</aside>
+<div class="main">
+<div class="top"><div style="display:flex;gap:12px;align-items:flex-start"><button class="btn ghost sm menu" id="menu">Menu</button><div><h1 id="hi"></h1><p id="meta"></p></div></div>
+<div class="acts"><div class="seg" id="mode"><button data-m="sample">Sample data</button><button data-m="mine">My data</button></div><button class="btn" id="add">+ Add reading</button></div></div>
+<div id="banner"></div>
+<section class="pg" id="overview"></section><section class="pg" id="water"></section><section class="pg" id="energy"></section><section class="pg" id="expenses"></section><section class="pg" id="insights"></section><section class="pg" id="reports"></section><section class="pg" id="settings"></section>
+</div></div>
+<dialog id="dlg"><form id="form" novalidate><h3>Add meter reading</h3><p class="sub" style="color:var(--mut);font-size:13px;margin:6px 0 0">Enter cumulative meter values. Consumption is the difference from the previous reading.</p>
+<div class="fg"><label class="full">Date<input type="date" name="date" required></label><label>Water meter (m³)<input type="number" name="water" step="0.01" min="0" required></label><label>Electricity meter (kWh)<input type="number" name="elec" step="0.01" min="0" required></label><label>Water price (UZS/m³)<input type="number" name="wp" step="1" min="1" required></label><label>Electricity price (UZS/kWh)<input type="number" name="ep" step="1" min="1" required></label></div>
+<div class="err" id="err" role="alert"></div><div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn ghost" id="cancel">Cancel</button><button class="btn" id="save">Save reading</button></div></form></dialog>
+<div class="tip" id="tip"></div><div class="toast" id="toast"></div>
+<script src="assets/js/app.js"></script>
+</body></html>
